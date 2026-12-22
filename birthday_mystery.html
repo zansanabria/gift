@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171326">
+  <title>A Birthday Surprise for Roy 🎁</title>
+  <style>
+    :root { --ink:#f7f2ff; --muted:#bcb2d0; --purple:#a98ad8; --gold:#ffd77d; --panel:#211b35; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+      color:var(--ink); font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+      background:radial-gradient(circle at 20% 10%,#45315f 0,transparent 36%),
+                 radial-gradient(circle at 90% 90%,#34305c 0,transparent 35%),#12101c;
+    }
+    main { width:min(100%,590px); }
+    .card { background:rgba(33,27,53,.94); border:1px solid #55466f; border-radius:26px;
+      padding:clamp(24px,6vw,42px); box-shadow:0 24px 80px #08061199; text-align:center; }
+    .eyebrow { color:var(--gold); font-size:.75rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { font-size:clamp(2rem,7vw,3rem); margin:12px 0; line-height:1.08; }
+    h2 { font-size:1.55rem; margin:10px 0; }
+    p { line-height:1.7; color:#e4ddef; }
+    .muted { color:var(--muted); }
+    .gift-button { border:0; background:none; cursor:pointer; display:block; margin:22px auto 10px;
+      width:180px;height:165px;position:relative; transition:transform .2s; }
+    .gift-button:hover { transform:translateY(-5px) rotate(-2deg); }
+    .gift-box { position:absolute; width:150px;height:100px;left:15px;bottom:0;background:#8964b6;border-radius:8px 8px 15px 15px; }
+    .gift-lid { position:absolute; width:170px;height:28px;left:5px;top:48px;background:#a783d0;border-radius:7px; }
+    .gift-ribbon { position:absolute;left:78px;top:48px;width:24px;height:100px;background:var(--gold); }
+    .bow { position:absolute;top:13px;left:63px;width:54px;height:42px;border:9px solid var(--gold);border-radius:50%; }
+    .bow:after { content:"";position:absolute;left:22px;top:-9px;width:38px;height:30px;border:9px solid var(--gold);border-radius:50%; }
+    .btn { border:0; border-radius:999px; padding:13px 22px; color:#21172e; background:var(--gold);
+      font-weight:800; cursor:pointer; font-size:1rem; margin-top:12px; }
+    .btn.secondary { background:#403454;color:var(--ink);border:1px solid #665481; }
+    .btn:disabled { opacity:.4;cursor:not-allowed; }
+    .screen { display:none; }
+    .screen.active { display:block; animation:rise .45s ease both; }
+    .message { white-space:pre-line; text-align:left; background:#2b2340;padding:20px;border-radius:17px;margin:22px 0; }
+    .seal { display:inline-block;border:1px solid #9a6680;color:#ffb8ca;padding:6px 12px;border-radius:999px;
+      font-size:.72rem;font-weight:800;letter-spacing:.13em; }
+    .cipher { background:#151220;border:1px dashed #8b75ad;border-radius:16px;padding:22px 12px;margin:22px 0; }
+    .cipher-label { color:var(--muted);font-size:.72rem;letter-spacing:.15em;font-weight:800; }
+    .code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(1.7rem,8vw,2.4rem);
+      letter-spacing:.16em;font-weight:900;color:var(--gold);margin:12px 0 2px;overflow-wrap:anywhere; }
+    .instructions { text-align:left;background:#2b2340;padding:16px 18px;border-radius:14px; }
+    .instructions li { margin:8px 0;color:#e4ddef;line-height:1.5; }
+    input { width:100%;padding:14px 16px;border-radius:12px;border:1px solid #75618f;background:#151220;
+      color:white;font-size:1rem;outline:none;margin-top:8px;text-transform:uppercase; }
+    input:focus { border-color:var(--gold); }
+    .feedback { min-height:28px;font-weight:700;margin:12px 0 0; }
+    .success { color:#9ee6b2; }
+    .error { color:#ffb4bd; }
+    .progress { height:6px;background:#403454;border-radius:99px;overflow:hidden;margin:22px 0 8px; }
+    .progress span { display:block;width:0;height:100%;background:var(--gold);transition:width .4s; }
+    .footer { margin-top:18px;color:#958aa9;font-size:.78rem; }
+    @keyframes rise { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+<main>
+  <section class="card screen active" id="welcome">
+    <div class="eyebrow">A little something for you</div>
+    <h1>You have a gift, Roy! 🎁</h1>
+    <p class="muted">But before you can claim it, there's a little challenge waiting for you.</p>
+    <button class="gift-button" type="button" aria-label="Open your birthday gift" id="openGift">
+      <span class="bow"></span><span class="gift-lid"></span><span class="gift-box"></span><span class="gift-ribbon"></span>
+    </button>
+    <p class="muted">Tap the present to discover your mission.</p>
+    <button class="btn" id="start">LET'S BEGIN</button>
+  </section>
+
+  <section class="card screen" id="intro">
+    <div class="eyebrow">A birthday note</div>
+    <h1>Dear Roy ❤️</h1>
+    <div class="message" id="personalMessage">This December has been a challenging month, but also one filled with learning, growth, and self-reflection. Sometimes, difficult moments teach us things we might not have learned otherwise.
+
+This year, your birthday present is arriving a little earlier than usual. Why? Because I think this is the perfect time for you to make the most of it!
+
+But where's the fun in simply giving you a present?
+
+To make things a little more exciting, there's a small challenge waiting for you. Before you can redeem your gift, you'll have to solve a few clues and prove you're worthy of this surprise. 😉
+
+So, are you ready?
+
+Let's see how well you do!</div>
+    <button class="btn" id="beginMission">ACCEPT THE CHALLENGE</button>
+  </section>
+
+  <section class="card screen" id="mission">
+    <div class="eyebrow">Birthday challenge · Mission 01</div>
+    <div style="margin:15px 0"><span class="seal">CLASSIFIED FILE #001</span></div>
+    <h1>Decode the message 🔐</h1>
+    <p class="muted">An intercepted transmission has been recovered. Your task is to discover what it says.</p>
+    <div class="cipher">
+      <div class="cipher-label">ENCRYPTED TRANSMISSION</div>
+      <div class="code">H U B 6 U J N F</div>
+    </div>
+    <div class="instructions">
+      <strong>Decoding instructions:</strong>
+      <ul>
+        <li>Each letter has been shifted one position forward in the alphabet.</li>
+        <li>Move every letter one position backwards to decode it.</li>
+        <li>Numbers remain unchanged.</li>
+        <li>Ignore spaces when entering your answer.</li>
+      </ul>
+      <p class="muted" style="margin-bottom:0;font-size:.9rem">Example: B becomes A.</p>
+    </div>
+    <label for="answer" style="display:block;text-align:left;margin-top:20px;font-weight:750">Enter the decoded message</label>
+    <input id="answer" type="text" autocomplete="off" placeholder="YOUR ANSWER" aria-label="Your decoded message">
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn" id="submit">SUBMIT ANSWER</button>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="muted" style="font-size:.8rem">MISSION PROGRESS · 1 OF 1</div>
+  </section>
+
+  <section class="card screen" id="success">
+    <div class="eyebrow">Transmission decoded</div>
+    <h1>ACCESS GRANTED 🔓</h1>
+    <p class="muted">Well, well, detective. Looks like you finally figured out what time it is.</p>
+    <div class="cipher">
+      <div class="cipher-label">THE MESSAGE WAS</div>
+      <div class="code">GTA6 TIME</div>
+    </div>
+    <h2>Mission complete!</h2>
+    <p>Your investigation isn't over... your birthday surprise is waiting.</p>
+    <p style="font-size:2rem">🎁 ❤️ 🎮</p>
+    <div class="footer">A little surprise, with love.</div>
+  </section>
+</main>
+<script>
+  // PERSONALIZE: edit the note in the "personalMessage" section above.
+  const screens = ["welcome", "intro", "mission", "success"];
+  function showScreen(id) {
+    screens.forEach(name => document.getElementById(name).classList.toggle("active", name === id));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.getElementById("openGift").addEventListener("click", () => showScreen("intro"));
+  document.getElementById("start").addEventListener("click", () => showScreen("intro"));
+  document.getElementById("beginMission").addEventListener("click", () => showScreen("mission"));
+
+  const answer = document.getElementById("answer");
+  const feedback = document.getElementById("feedback");
+  const submit = document.getElementById("submit");
+  function checkAnswer() {
+    const cleaned = answer.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (cleaned === "GTA6TIME") {
+      feedback.textContent = "Correct! The transmission has been decoded.";
+      feedback.className = "feedback success";
+      document.getElementById("progressBar").style.width = "100%";
+      submit.textContent = "UNLOCK YOUR SURPRISE";
+      submit.onclick = () => showScreen("success");
+    } else {
+      feedback.textContent = "Not quite, detective. Check the cipher and try again!";
+      feedback.className = "feedback error";
+    }
+  }
+  submit.addEventListener("click", checkAnswer);
+  answer.addEventListener("keydown", event => { if (event.key === "Enter") checkAnswer(); });
+</script>
+</body>
+</html>
